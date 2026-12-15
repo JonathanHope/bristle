@@ -98,7 +98,7 @@
 (require 'init-denote)
 (require 'init-soma)
 (require 'init-olivetti)
-(require 'init-ob-mermaid)
+(require 'init-pele)
 (require 'init-verb)
 (require 'init-hide-mode-line)
 (require 'init-dslide)
@@ -137,6 +137,7 @@
 (require 'init-go-mode)
 (require 'init-json-mode)
 (require 'init-typescript-mode)
+(require 'init-astro-mode)
 (require 'init-yaml-mode)
 (require 'init-toml-mode)
 (require 'init-nix-mode)
@@ -239,12 +240,18 @@
 
   ;; treesitter grammar config
   (treesit-language-source-alist
-   '((typescript "https://github.com/tree-sitter/tree-sitter-typescript" "v0.20.2" "typescript/src")
-     (tsx "https://github.com/tree-sitter/tree-sitter-typescript" "v0.20.2" "tsx/src")
+   '((typescript "https://github.com/tree-sitter/tree-sitter-typescript"
+                 :commit "8e13e1db35b941fc57f2bd2dd4628180448c17d5"
+                 :source-dir "typescript/src")
+     (tsx "https://github.com/tree-sitter/tree-sitter-typescript"
+          :commit "8e13e1db35b941fc57f2bd2dd4628180448c17d5"
+          :source-dir "tsx/src")
      (json "https://github.com/tree-sitter/tree-sitter-json")
      (yaml "https://github.com/ikatyang/tree-sitter-yaml")
      (css "https://github.com/tree-sitter/tree-sitter-css" "v0.23.2") 
      (html "https://github.com/tree-sitter/tree-sitter-html")
+     (astro "https://github.com/virchau13/tree-sitter-astro"
+            :commit "213f6e6973d9b456c6e50e86f19f66877e7ef0ee")
      (javascript "https://github.com/tree-sitter/tree-sitter-javascript" "v0.23.1")
      (mermaid "https://github.com/monaqa/tree-sitter-mermaid")
      (go "https://github.com/tree-sitter/tree-sitter-go" "v0.20.0")

@@ -82,8 +82,7 @@
   ;; configure babel language support
   (org-babel-do-load-languages
    'org-babel-load-languages
-   '((mermaid . t)
-     (octave . t)
+   '((octave . t)
      (shell . t)
      (verb . t)
      (go . t)

@@ -6,7 +6,8 @@
   
   :mode (("README\\.md\\'" . gfm-mode)
          ("\\.md\\'" . markdown-mode)
-         ("\\.markdown\\'" . markdown-mode))
+         ("\\.markdown\\'" . markdown-mode)
+         ("\\.mdoc\\'" . markdown-mode))
 
   :config
   (setq markdown-command "multimarkdown")

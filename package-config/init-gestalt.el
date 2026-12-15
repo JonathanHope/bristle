@@ -1648,10 +1648,8 @@ The mark is deactivated if point and mark would be inverted."
                                                    "emacs-lisp"))))
     (let ((begin-src-line 
            (cond ((equal arg "mermaid")
-                  (format "#+BEGIN_SRC %s :file \"%s.svg\" :mermaid-config-file \"%smermaid-config.json\" :background-color transparent" 
-                          arg 
-                          (format-time-string "%s") 
-                          (abbreviate-file-name user-emacs-directory)))
+                  (format "#+BEGIN_SRC mermaid :file \"%s.svg\""
+                          (format-time-string "%s")))
                  (t
                   (format "#+BEGIN_SRC %s" arg)))))
       (insert begin-src-line)
