@@ -2,10 +2,10 @@
 
 (use-package mcp
   :straight t
-  :after gptel)
+  :defer t)
 
 (use-package mcp-hub
-  :after mcp
+  :commands mcp-hub
 
   :custom (mcp-hub-servers
            `(;; used to interact with Emacs

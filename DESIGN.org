@@ -230,7 +230,24 @@ The leader key is ~<space>~, and this is all implemented using transient facets.
 | ~<space> <space>~ | execute an aribtrary command |
 | ~<space> t~       | execute a taskfile task      |
 | ~<space> d~       | open a transient for Docker  |
-| ~<space> a~       | open a transient for LLMs    |
+| ~<space> a~       | open the agent menu          |
+
+*Agent shell:*
+
+| *Sequence*    | *Remarks*                                      |
+|---------------+------------------------------------------------|
+| ~<space> a a~ | open or reuse the project shell                |
+| ~<space> a s~ | switch between open shells                     |
+| ~<space> a n~ | start a new session or resume a saved one      |
+| ~<space> a v~ | open the project viewport, browse with b and f |
+| ~<space> a q~ | quick prompt in a fresh shell                  |
+| ~<space> a c~ | compose a prompt, send with C-c C-c            |
+| ~<space> a d~ | send the region or error at point to the shell |
+
+Regular shells and quick prompts use Codex with ~gpt-6.3-astra~ and medium
+reasoning effort. Install the adapter with ~npm install -g @agentclientprotocol/codex-acp~.
+Quick prompts include the active region for editing before submission.
+Use ~C-c C-o~ to switch between the shell and its viewport.
 
 *File:*
 
@@ -280,7 +297,6 @@ The leader key is ~<space>~, and this is all implemented using transient facets.
 
  - I make heave use of taskfiles so there is a command to select a task and then run it with ~compile~
  - I use Docker enough that having ~docker.el~ for a nice Docker TUI is worth it
- - AI is integrated throughout using ~gptel~
  - Project support is a first class citizen; the built in ~project.el~ is used for that
  - I hate having to open a browser for things like parsing a JWT or formatting JSON so there are util functions for stuff like that
 
@@ -292,7 +308,7 @@ The /region/ facet is used to control the size of the selected region of text, a
 |---------------+-----------------------------------------------------|
 | ~i~           | delete region; activate insert facet                |
 | ~.~           | mode specific commands                              |
-| ~;~           | summarize with AI                                   |
+| ~;~           | quick prompt with the selection                     |
 | ~y~           | delete region; yank                                 |
 | ~e~           | exchange point and mark                             |
 | ~w~           | forward word                                        |

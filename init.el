@@ -99,6 +99,7 @@
 (require 'init-soma)
 (require 'init-olivetti)
 (require 'init-pele)
+(require 'init-ultra-scroll)
 (require 'init-verb)
 (require 'init-hide-mode-line)
 (require 'init-dslide)
@@ -154,8 +155,6 @@
 
 ;; llm
 
-(require 'init-gptel) ;; chat
-(require 'init-gptel-quick) ;; summary
 (require 'init-mcp) ;; mcp server management
 (require 'init-emacs-mcp) ;; MCP server for Emacs itself
 (require 'init-agent-shell) ;; support for stuff like claude code or codex
@@ -211,7 +210,7 @@
   (scroll-conservatively 101)
   (scroll-margin 0)
   (scroll-preserve-screen-position t)
-  (auto-window-vscroll nil)
+  (auto-window-vscroll t)
   (fast-but-imprecise-scrolling t)
 
   ;; do not allow the cursor in the minibuffer prompt

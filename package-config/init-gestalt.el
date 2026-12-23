@@ -185,9 +185,8 @@
                        ("regex builder" . re-builder)
                        ("ibuffer" . ibuffer)
                        ("ediff" . (lambda () (call-interactively 'ediff-buffers)))
-                       ("llm chat" . (lambda () (call-interactively 'gptel)))
                        ("notmuch" . notmuch)
-                       ("llm agent" . agent-shell)))
+                       ("agent shell" . agent-shell)))
            (choice (completing-read "App:" (mapcar #'car commands)))
            (command (cdr (assoc choice commands))))
       (when command
@@ -389,7 +388,7 @@
             '("p" . ("pair" . gestalt-pair-transient-facet))
             '("." . ("mode specific" . bristle--invoke-mode-region-facet))
             '("y" . ("yank" . bristle--region-yank))
-            '(";" . ("summarize" . gptel-quick))
+            '(";" . ("quick prompt" . agent-shell-quick-prompt))
             '("e" . ("exchange" . exchange-point-and-mark))
             '("w" . ("word forward" . bristle--region-forward-word))
             '("W" . ("word backward" . bristle--region-backward-word))
@@ -1071,7 +1070,7 @@ The mark is deactivated if point and mark would be inverted."
    '("t" . ("task" . stadion-run))
    '("l" . ("debug" . dape))
    '("d" . ("docker" . docker))
-   '("a" . ("ai" . gptel-menu))
+   '("a" . ("agent" . gestalt-agent-transient-facet))
    '("m" . ("mcp" . mcp-hub))
    '("f" . ("file" . gestalt-file-transient-facet))
    '("b" . ("buffer" . gestalt-buffer-transient-facet))
@@ -1127,13 +1126,22 @@ The mark is deactivated if point and mark would be inverted."
    '("g" . ("github" . engine/search-github)))
 
   (gestalt-define-transient-facet
+   agent
+   '("a" . ("agent shell" . agent-shell))
+   '("s" . ("switch shell" . agent-shell-switch-buffer))
+   '("n" . ("new session" . bristle-agent-shell-select-session))
+   '("v" . ("viewport" . bristle-agent-shell-viewport))
+   '("q" . ("quick prompt" . agent-shell-quick-prompt))
+   '("c" . ("compose" . agent-shell-prompt-compose))
+   '("d" . ("send region or error" . agent-shell-send-dwim)))
+
+  (gestalt-define-transient-facet
    interface
    '("c" . ("calc" . full-calc))
    '("m" . ("magit" . magit))
    '("r" . ("regex builder" . re-builder))
    '("i" . ("ibuffer" . ibuffer))
    '("e" . ("ediff" . ediff-buffers))
-   '("g" . ("gptel" . gptel))
    '("d" . ("dired" . dired))
    '("n" . ("notmuch" . notmuch))
    '("a" . ("agent shell" . agent-shell)))
